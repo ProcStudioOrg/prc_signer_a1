@@ -4,6 +4,10 @@ Clean-context agent that runs after the Reviewer. Same file in every repository.
 Read first: `CLAUDE.md` (RATIONAL, Repo facts), `CLAUDE-GIT.md`, `CLAUDE-LINEAR-ISSUES.md`, `agents/Reviewer_Agent.md`.
 `<repo>`, `<base>`, `<promotion>`, the validation commands and the Linear team come from **Repo facts**.
 
+## Tarefas pilot
+
+Read [CLAUDE-TAREFAS.md](../CLAUDE-TAREFAS.md). Linear remains official until the coordinated cutover. A NAS lookup does not authorize moving or closing the imported copy of a card; do not execute a second queue.
+
 ## Queue
 1. `git fetch --all --prune`, then `gh pr list -R <repo> --state open`.
 2. Skip drafts and PRs with `[no-agent]` in the title or the `no-agent` label.

@@ -2,6 +2,10 @@
 
 Same file in every repository. Applies to the user, interactive sessions and autonomous agents.
 
+## Terminal pilot
+
+See [CLAUDE-TAREFAS.md](CLAUDE-TAREFAS.md) for the shared NAS client and PRC history lookup. These Linear conventions and the official Linear workflow remain in force until the coordinated cutover. Do not execute both queues in parallel.
+
 ## Team
 | Repositories | Linear team key |
 | --- | --- |
