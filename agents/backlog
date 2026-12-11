@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+if ! command -v tarefas >/dev/null 2>&1; then
+  printf '%s\n' \
+    'Comando tarefas ausente do PATH. Instale o cliente aprovado em ~/.local/bin/tarefas.' \
+    'Consulte CLAUDE-TAREFAS.md para instalação e acesso à base central.' >&2
+  exit 127
+fi
+
+exec tarefas --project procstudio "$@"

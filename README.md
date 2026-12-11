@@ -372,6 +372,10 @@ Uma coleção Bruno para testar a API está disponível em `/collection`.
 
 ## 📝 Changelog
 
+### Unreleased — documentação interna
+
+- Piloto de tarefas no terminal com acesso central e consulta do histórico PRC. Linear permanece oficial; sem mudança do assinador ou da versão publicada.
+
 ### v2.0.0 (Container com Frontend Web)
 - ✅ Interface web com Svelte
 - ✅ Container com Nginx + API + Supervisor

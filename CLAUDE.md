@@ -24,6 +24,10 @@ Reading this section is mandatory.
 - `agents/Merger_Agent.md` -> how a reviewed PR gets merged.
 <!-- MANDATORY-BLOCK:END -->
 
+## Tarefas no terminal (piloto)
+
+Leia [CLAUDE-TAREFAS.md](CLAUDE-TAREFAS.md) para usar `./agents/backlog` e consultar o histórico PRC. O Linear continua oficial até o corte coordenado; não execute as duas filas em paralelo.
+
 ## Repo facts
 - Repository: `ProcStudioOrg/prc_signer_a1`
 - Base branch (`<base>`): `master`
