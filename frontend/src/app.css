@@ -28,6 +28,9 @@
   --err-bg: #fdeaea;
   --err-border: #f3a5a5;
   --err-text: #9b1c1c;
+  --warn-bg: #fff6e0;
+  --warn-border: #efc46a;
+  --warn-text: #7a4a00;
 
   /* ── gov.br accent (modo Verificar) — LIGHT ─────────────────── */
   --govbr: #1351b4;          /* azul gov.br sólido (fundo de botão) */
@@ -85,6 +88,9 @@
     --err-bg: rgba(214, 70, 70, 0.16);
     --err-border: rgba(240, 120, 120, 0.5);
     --err-text: #ff9d9d;
+    --warn-bg: rgba(230, 160, 40, 0.16);
+    --warn-border: rgba(240, 190, 90, 0.5);
+    --warn-text: #ffd27a;
     --govbr: #2f6fd6;
     --govbr-hover: #4785e0;
     --govbr-ink: #6ba0e8;
@@ -122,6 +128,9 @@
   --err-bg: rgba(214, 70, 70, 0.16);
   --err-border: rgba(240, 120, 120, 0.5);
   --err-text: #ff9d9d;
+  --warn-bg: rgba(230, 160, 40, 0.16);
+  --warn-border: rgba(240, 190, 90, 0.5);
+  --warn-text: #ffd27a;
   --govbr: #2f6fd6;
   --govbr-hover: #4785e0;
   --govbr-ink: #6ba0e8;

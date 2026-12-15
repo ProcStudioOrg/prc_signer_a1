@@ -16,7 +16,10 @@ import org.junit.jupiter.api.Test;
 
 import com.example.documentsigner.pades.dto.CertificateType;
 import com.example.documentsigner.pades.dto.PdfVerificationResult;
+import com.example.documentsigner.pades.dto.RevocationStatus;
 import com.example.documentsigner.pades.dto.SignatureDetails;
+import com.example.documentsigner.pades.dto.SignatureMetadata;
+import com.example.documentsigner.support.SigningFixtures;
 
 /**
  * PRC-1015 — o /verify/pdf passa a responder o eixo de CONFIANÇA por assinatura.
@@ -71,5 +74,31 @@ class PadesVerifyChainTest {
             assertNotNull(s.getChainReason());
             assertFalse("chain_verified".equals(s.getChainReason()) && !"verified".equals(s.getChainStatus()));
         }
+    }
+
+    /**
+     * Caso de 14/10/2026: PDF assinado com certificado autoassinado. `valid` e
+     * `certificateValid` continuam true (integridade e prazo), e é a cadeia que
+     * diz que o certificado não presta. A tela de verificação depende desta
+     * combinação para não exibir "Assinatura válida" sem ressalva.
+     */
+    @Test
+    void autoassinadoEIntegroNoPrazoMasComCadeiaNaoConfiavel() throws Exception {
+        PadesSignerService service = new PadesSignerService();
+        byte[] signed = service.signPdf(SigningFixtures.pdf(1), SigningFixtures.pkcs12(),
+            SigningFixtures.PASSWORD, SignatureMetadata.builder().build());
+
+        PdfVerificationResult r = service.verifyPdfSignature(signed);
+
+        assertEquals(1, r.getTotalSignatures());
+        SignatureDetails s = r.getSignatures().get(0);
+        assertEquals(CertificateType.OTHER, s.getCertificateType());
+        assertTrue(s.isIntegrityValid());
+        assertTrue(s.isCertificateValid(), "certificateValid é só o prazo");
+        assertTrue(s.isValid(), "valid não olha a cadeia (PRC-1015)");
+        assertTrue(r.isValid());
+        assertEquals("untrusted", s.getChainStatus());
+        assertEquals("self_signed", s.getChainReason());
+        assertEquals(RevocationStatus.State.NOT_CHECKED, s.getRevocationStatus().getState());
     }
 }
