@@ -1432,7 +1432,7 @@
   .vresult.vwarn .vresult-head { background: var(--warn-bg); border-bottom: 1px solid var(--warn-border); }
   .vresult-icon {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; color: #fff;
+    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; color: var(--on-status);
   }
   .vresult.vok .vresult-icon { background: var(--ok-text); }
   .vresult.vbad .vresult-icon { background: var(--err-text); }

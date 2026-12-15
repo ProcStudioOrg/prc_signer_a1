@@ -38,6 +38,9 @@ e a linha "Certificado" só com `certificateValid`, e ignorava `chainStatus`.
   `UNKNOWN` e `ERROR` ganham texto em português em vez do nome cru do enum.
 - Visual: mesmo card e grade; só entrou o tom de alerta (`--warn-*` em `app.css`, nos dois temas, contraste
   AA medido: 6,95:1 no claro e 9,35:1 no escuro), com ícone "!" no lugar do ✓.
+- Ícone do cabeçalho: a revisão do PR #7 apontou o glifo branco sobre `--ok/--warn/--err-text` no tema
+  escuro abaixo de 3:1 (já acontecia em `master` com ok/err). O glifo passou a usar o token `--on-status`
+  (branco no claro, `#0b1022` no escuro): 6,7 a 8,2:1 no claro e 9,5 a 13,3:1 no escuro.
 
 ## Consequência a saber (decisão pendente do Bruno)
 
