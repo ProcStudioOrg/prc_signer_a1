@@ -384,6 +384,22 @@ Uma coleção Bruno para testar a API está disponível em `/collection`.
 - ✅ Assinatura visual em PDF (PAdES)
 - ✅ Healthcheck e logs centralizados
 
+### v1.4.1
+- **Tela de verificação separa integridade, prazo e confiança.** Antes o título
+  dizia "Assinatura válida" e a linha "Certificado ✓ válido" só por `valid` e
+  `certificateValid` (integridade + prazo), e um PDF assinado com certificado
+  autoassinado aparecia como válido. Agora cada assinatura mostra a linha
+  "Cadeia do certificado" (`✓ ICP-Brasil verificada`, `✗ Autoassinado`,
+  `✗ Cadeia não confiável`, `Não conferida`) e a "Validade do certificado"
+  fala só de prazo (`✓ no prazo` / `✗ fora do prazo`). O título só diz
+  "Assinatura válida" quando toda cadeia é ICP-Brasil verificada; íntegra com
+  cadeia não confiável vira "Assinatura íntegra, certificado não confiável"
+  (tom de alerta), e com cadeia não conferida, "Assinatura íntegra, cadeia não
+  conferida". Revogação não consultada aparece como "não verificada".
+- API sem mudança: `valid`, `certificateValid` e `chainStatus` mantêm o
+  significado; a tela passa a ler `chainStatus`/`chainReason`, que o
+  `/verify/pdf` já devolvia (PRC-1015).
+
 ### v1.4.0
 - **Posicionar a assinatura visível.** Na página pública, depois de escolher o
   PDF aparece a prévia da página com a caixa da assinatura: arrastar para

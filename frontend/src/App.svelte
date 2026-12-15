@@ -3,6 +3,7 @@
   import logo from './assets/logo.svg';
   import logoWhite from './assets/logo-white.svg';
   import SignaturePlacer from './lib/SignaturePlacer.svelte';
+  import { chainDisplay, periodDisplay, revocationDisplay, verifySummary } from './lib/verification.js';
 
   const API_BASE = '/api/v1';
   const SYSTEM_URL = 'https://procstudio.com.br';
@@ -143,15 +144,6 @@
     if (!s) return '—';
     const d = new Date(s);
     return isNaN(d.getTime()) ? s : d.toLocaleString('pt-BR');
-  }
-  function revLabel(rev) {
-    if (!rev) return '—';
-    switch (rev.state) {
-      case 'GOOD': return '✓ não revogado';
-      case 'REVOKED': return '✗ REVOGADO';
-      case 'NOT_CHECKED': return 'não verificada';
-      default: return rev.state;
-    }
   }
   function badgeClass(type) {
     return type === 'GOV_BR' ? 'badge-govbr' : type === 'ICP_BRASIL' ? 'badge-icp' : 'badge-other';
@@ -720,23 +712,29 @@
           </div>
 
           {#if verifyResult}
-            <div class="vresult" class:vok={verifyResult.valid} class:vbad={!verifyResult.valid}>
+            {@const summary = verifySummary(verifyResult)}
+            <div class="vresult" class:vok={summary.tone === 'ok'} class:vwarn={summary.tone === 'warn'} class:vbad={summary.tone === 'bad'}>
               <div class="vresult-head">
                 <span class="vresult-icon">
-                  {#if verifyResult.valid}
+                  {#if summary.tone === 'ok'}
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
+                  {:else if summary.tone === 'warn'}
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v8M12 18h.01" /></svg>
                   {:else}
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
                   {/if}
                 </span>
                 <div class="vresult-title">
-                  <strong>{verifyResult.valid ? 'Assinatura válida' : 'Assinatura inválida'}</strong>
+                  <strong>{summary.title}</strong>
                   <span>{verifyResult.totalSignatures} assinatura(s){verifyResult.filename ? ' · ' + verifyResult.filename : ''}</span>
                 </div>
               </div>
 
               {#each verifyResult.signatures as sig, i}
                 {@const cov = coverDisplay(sig)}
+                {@const chain = chainDisplay(sig)}
+                {@const period = periodDisplay(sig)}
+                {@const rev = revocationDisplay(sig.revocation)}
                 <div class="vsig">
                   <div class="vsig-top">
                     <span class="vsig-name">{sig.signerName || 'Signatário ' + (i + 1)}</span>
@@ -746,12 +744,13 @@
                     {#if sig.cpf}<div><dt>CPF</dt><dd>{formatCpf(sig.cpf)}</dd></div>{/if}
                     <div><dt>Assinado em</dt><dd>{fmtDate(sig.signingTime)}</dd></div>
                     <div><dt>Integridade</dt><dd class={sig.integrityValid ? 'v-ok' : 'v-bad'}>{sig.integrityValid ? '✓ íntegra' : '✗ alterada'}</dd></div>
-                    <div><dt>Certificado</dt><dd class={sig.certificateValid ? 'v-ok' : 'v-bad'}>{sig.certificateValid ? '✓ válido' : '✗ inválido'}</dd></div>
+                    <div><dt>Cadeia do certificado</dt><dd class={chain.cls}>{chain.text}</dd></div>
+                    <div><dt>Validade do certificado</dt><dd class={period.cls}>{period.text}</dd></div>
                     <div>
                       <dt>Cobre o documento<button type="button" class="info-btn" on:click={() => coverInfoOpen = !coverInfoOpen} aria-label="O que significa cobrir o documento?">i</button></dt>
                       <dd class={cov.cls}>{cov.text}</dd>
                     </div>
-                    <div><dt>Revogação</dt><dd>{revLabel(sig.revocation)}</dd></div>
+                    <div><dt>Revogação</dt><dd class={rev.cls}>{rev.text}</dd></div>
                   </dl>
                 </div>
               {/each}
@@ -1430,16 +1429,19 @@
   }
   .vresult.vok .vresult-head { background: var(--ok-bg); border-bottom: 1px solid var(--ok-border); }
   .vresult.vbad .vresult-head { background: var(--err-bg); border-bottom: 1px solid var(--err-border); }
+  .vresult.vwarn .vresult-head { background: var(--warn-bg); border-bottom: 1px solid var(--warn-border); }
   .vresult-icon {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; color: #fff;
+    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; color: var(--on-status);
   }
   .vresult.vok .vresult-icon { background: var(--ok-text); }
   .vresult.vbad .vresult-icon { background: var(--err-text); }
+  .vresult.vwarn .vresult-icon { background: var(--warn-text); }
   .vresult-title { display: flex; flex-direction: column; line-height: 1.3; }
   .vresult-title strong { font-size: 1.05rem; }
   .vresult.vok .vresult-title strong { color: var(--ok-text); }
   .vresult.vbad .vresult-title strong { color: var(--err-text); }
+  .vresult.vwarn .vresult-title strong { color: var(--warn-text); }
   .vresult-title span { font-size: 0.82rem; color: var(--text-subtle); word-break: break-all; }
 
   .vsig { padding: 0.9rem 1.1rem; border-top: 1px solid var(--border); }
