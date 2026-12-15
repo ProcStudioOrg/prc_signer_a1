@@ -4,6 +4,10 @@ Same file in every repository. Do not adapt it per repo: repo-specific facts
 (base branch, test and lint commands, Linear team) live in `CLAUDE.md`, section **Repo facts**.
 `<base>` below means the base branch named there.
 
+## Tarefas pilot
+
+Read [CLAUDE-TAREFAS.md](CLAUDE-TAREFAS.md) before consulting the NAS pilot. Linear remains the official queue until the coordinated cutover; never execute both queues in parallel.
+
 ## Before starting
 - Always `git fetch` and `git pull` before starting work.
 - Always check `git status` and dirty branches before starting work.
